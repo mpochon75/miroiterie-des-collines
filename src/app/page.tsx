@@ -52,13 +52,13 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 lg:px-10 pb-16 md:pb-24 pt-32 grid lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7 text-white hero-text-shadow">
-            <p className="text-[11px] tracking-[0.3em] uppercase text-[var(--accent-gold)] font-semibold mb-4">
+            <p className="text-[11px] tracking-[0.3em] uppercase text-white/85 font-semibold mb-4">
               Génissieux · Romans-sur-Isère · Drôme des Collines
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl font-normal leading-[1.06]">
               Miroiterie &amp; Vitrerie
               <br />
-              <span className="italic text-[var(--accent-gold)]">sur mesure</span>
+              <span className="italic text-white/95">sur mesure</span>
             </h1>
             <p className="mt-6 max-w-xl text-sm md:text-base text-white/90 leading-relaxed">
               Fabrication en atelier et pose de verrières style atelier, parois de douche,
@@ -85,7 +85,7 @@ export default function Home() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="font-serif text-2xl xl:text-3xl text-white/90 hover:text-[var(--accent-gold)] border-b border-white/40 hover:border-[var(--accent-gold)] pb-1.5 transition-all hover:-translate-x-1.5"
+                className="font-serif text-2xl xl:text-3xl text-white/90 hover:text-white border-b border-white/40 hover:border-white pb-1.5 transition-all hover:-translate-x-1.5"
               >
                 {item.label}
               </Link>
@@ -95,7 +95,7 @@ export default function Home() {
       </section>
 
       {/* Bandeau chiffres clés */}
-      <section className="bg-[var(--dark-cream)]/45 border-y border-[var(--dark-cream)] py-12 md:py-16">
+      <section className="bg-[var(--soft-bg)] border-y border-[var(--dark-cream)] py-12 md:py-16">
         <div className="mx-auto max-w-[1280px] px-5 lg:px-10 grid grid-cols-2 lg:grid-cols-4 gap-y-8 text-center">
           {[
             { v: "100%", l: "Fabrication sur mesure" },
@@ -210,23 +210,21 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Mise en avant du Catalogue Photos */}
-      <Section className="bg-[var(--dark-grey)] text-[var(--light-cream)]">
+      {/* Mise en avant du Catalogue Photos — sobre blanc & vert */}
+      <Section className="bg-[var(--soft-bg)] text-[var(--dark-grey)] border-b border-[var(--dark-cream)]">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-5">
-            <p className="text-[11px] tracking-[0.28em] uppercase text-[var(--accent-gold)] font-semibold mb-4">
-              Catalogue de réalisations
-            </p>
-            <h2 className="font-serif text-3xl md:text-5xl text-white leading-tight">
+            <Eyebrow>Catalogue de réalisations</Eyebrow>
+            <SectionTitle>
               Plus de 68 réalisations posées en Drôme des Collines
-            </h2>
-            <span className="inline-block w-14 h-px bg-[var(--accent-gold)] my-6" />
-            <p className="text-sm md:text-base text-white/80 leading-relaxed mb-8">
+            </SectionTitle>
+            <Hairline />
+            <p className="text-sm md:text-base text-[var(--light-grey)] leading-relaxed mb-8">
               Parcourez notre photothèque classée par type d’ouvrage : verrières atelier,
               garde-corps de piscine et mezzanine, parois de douche à l’italienne, crédences
               laquées, dalles de sol LED, escaliers en verre et miroirs sur mesure.
             </p>
-            <Link href="/catalogue" className="btn-secondary on-dark">
+            <Link href="/catalogue" className="btn-primary">
               Ouvrir le catalogue complet
             </Link>
           </Reveal>
@@ -243,7 +241,7 @@ export default function Home() {
               <Reveal key={img.src} delay={i * 60}>
                 <Link
                   href="/catalogue"
-                  className="group relative aspect-square block overflow-hidden bg-black/30"
+                  className="group relative aspect-square block overflow-hidden bg-white border border-[var(--dark-cream)]"
                 >
                   <Image
                     src={img.src}
@@ -265,28 +263,22 @@ export default function Home() {
       {/* FAQ SEO / IA */}
       <FaqSection items={HOME_FAQS} />
 
-      {/* CTA final */}
-      <section className="bg-[var(--forest-green)] text-white py-16 md:py-20">
+      {/* CTA final sobre blanc & vert */}
+      <section className="bg-[var(--forest-tint)] text-[var(--dark-grey)] border-t border-[var(--dark-cream)] py-16 md:py-20">
         <div className="mx-auto max-w-[1100px] px-5 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div>
-            <p className="text-[11px] tracking-[0.28em] uppercase text-[var(--accent-gold)] font-semibold mb-2">
+            <p className="eyebrow mb-2">
               Devis gratuit &amp; conseils personnalisés
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl">
+            <h2 className="font-serif text-3xl md:text-4xl text-[var(--dark-grey)]">
               Un projet sur mesure ou un vitrage à remplacer ?
             </h2>
           </div>
           <div className="flex flex-wrap justify-center gap-4 shrink-0">
-            <a
-              href={COMPANY.phoneHref}
-              className="btn-secondary on-dark"
-            >
+            <a href={COMPANY.phoneHref} className="btn-secondary">
               Appeler le {COMPANY.phone}
             </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center bg-white text-[var(--dark-grey)] hover:bg-[var(--dark-grey)] hover:text-white text-xs font-semibold tracking-[0.16em] uppercase px-6 py-3.5 transition-colors"
-            >
+            <Link href="/contact" className="btn-primary">
               Demander un devis
             </Link>
           </div>

@@ -188,7 +188,7 @@ export default function CatalogueClient({ initialCategory = "all" }: { initialCa
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
-                <span className="text-[10px] tracking-[0.22em] uppercase text-[var(--accent-gold)] font-semibold">
+                <span className="text-[10px] tracking-[0.22em] uppercase text-white/85 font-semibold">
                   {photo.categoryLabel}
                 </span>
                 <span className="text-xs mt-1 line-clamp-2 text-white/95">{photo.alt}</span>
@@ -236,7 +236,7 @@ export default function CatalogueClient({ initialCategory = "all" }: { initialCa
         >
           <div className="flex items-center justify-between text-white">
             <div className="text-xs tracking-[0.18em] uppercase text-white/80">
-              <span className="text-[var(--accent-gold)] font-semibold">
+              <span className="text-white font-semibold">
                 {selectedPhoto.categoryLabel}
               </span>{" "}
               · {selectedIndex + 1} / {allPhotos.length}
@@ -286,7 +286,7 @@ export default function CatalogueClient({ initialCategory = "all" }: { initialCa
             <p className="text-sm text-white/90 text-center sm:text-left">{selectedPhoto.alt}</p>
             <Link
               href={`/contact?projet=${encodeURIComponent(selectedPhoto.categoryLabel)}`}
-              className="shrink-0 bg-[var(--accent-gold)] text-[var(--dark-grey)] text-[11px] font-semibold tracking-[0.16em] uppercase px-5 py-2.5 hover:bg-white transition-colors"
+              className="shrink-0 bg-[var(--forest-green)] text-white text-[11px] font-semibold tracking-[0.16em] uppercase px-5 py-2.5 hover:bg-[var(--forest-green-dark)] transition-colors"
             >
               Devis pour ce projet
             </Link>

@@ -32,7 +32,7 @@ export default function PageHero({
 
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 lg:px-10 pb-12 md:pb-16 text-white hero-text-shadow">
         {eyebrow && (
-          <p className="text-[11px] tracking-[0.3em] uppercase text-[var(--accent-gold)] font-semibold mb-3">
+          <p className="text-[11px] tracking-[0.3em] uppercase text-white/85 font-semibold mb-3">
             {eyebrow}
           </p>
         )}

@@ -72,14 +72,14 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
           onLight
-            ? "bg-[var(--light-cream)]/95 backdrop-blur-md border-b border-[var(--dark-cream)] shadow-xs"
-            : "bg-gradient-to-b from-black/55 to-transparent"
+            ? "bg-white/95 backdrop-blur-md border-b border-[var(--dark-cream)] shadow-xs"
+            : "bg-gradient-to-b from-black/45 to-transparent"
         } ${open ? "opacity-0 pointer-events-none" : ""}`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 lg:px-10 py-3 lg:py-4 gap-4">
           <Link
             href="/"
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-3 shrink-0"
             aria-label="Miroiterie des Collines — accueil"
           >
             <div className="bg-white/95 rounded-sm px-2 py-1 shadow-xs">
@@ -114,8 +114,8 @@ export default function Header() {
                         ? "text-[var(--forest-green)]"
                         : "text-[var(--dark-grey)] hover:text-[var(--forest-green)]"
                       : active
-                        ? "text-[var(--accent-gold)]"
-                        : "text-white/95 hover:text-[var(--accent-gold)]"
+                        ? "text-white underline underline-offset-4"
+                        : "text-white/95 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -130,7 +130,7 @@ export default function Header() {
               className={`hidden md:inline-flex items-center gap-2 whitespace-nowrap text-xs font-semibold tracking-[0.1em] transition-colors ${
                 onLight
                   ? "text-[var(--dark-grey)] hover:text-[var(--forest-green)]"
-                  : "text-white hover:text-[var(--accent-gold)]"
+                  : "text-white hover:text-white/80"
               }`}
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
@@ -141,7 +141,7 @@ export default function Header() {
 
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center whitespace-nowrap bg-[var(--accent-gold)] hover:bg-[var(--dark-grey)] text-[var(--dark-grey)] hover:text-[var(--accent-gold)] text-[11px] font-semibold tracking-[0.16em] uppercase px-5 py-3 transition-colors"
+              className="hidden sm:inline-flex items-center whitespace-nowrap bg-[var(--forest-green)] hover:bg-[var(--forest-green-dark)] text-white text-[11px] font-semibold tracking-[0.16em] uppercase px-5 py-3 transition-colors"
             >
               Devis gratuit
             </Link>
@@ -150,7 +150,7 @@ export default function Header() {
               type="button"
               onClick={openMenu}
               aria-label="Ouvrir le menu"
-              className={`inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase p-2 transition-colors ${
+              className={`inline-flex xl:hidden items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase p-2 transition-colors ${
                 onLight ? "text-[var(--dark-grey)]" : "text-white"
               }`}
             >
@@ -163,16 +163,16 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Menu plein écran inspiré de Balmes */}
+      {/* Menu plein écran sobre blanc & vert */}
       {open && (
         <div
-          className="fixed inset-0 z-50 bg-[var(--dark-grey)] text-[var(--light-cream)] flex flex-col justify-between p-6 md:p-12 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-white text-[var(--dark-grey)] flex flex-col justify-between p-6 md:p-12 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navigation"
         >
           <div className="flex items-center justify-between max-w-[1440px] w-full mx-auto">
-            <Link href="/" onClick={closeMenu} className="bg-white/95 rounded-sm px-2.5 py-1.5">
+            <Link href="/" onClick={closeMenu}>
               <Image
                 src="/images/logo/logo-simple.png"
                 alt="Miroiterie des Collines"
@@ -185,7 +185,7 @@ export default function Header() {
               type="button"
               onClick={closeMenu}
               aria-label="Fermer le menu"
-              className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-white/80 hover:text-[var(--accent-gold)] p-2"
+              className="inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-[var(--light-grey)] hover:text-[var(--forest-green)] p-2"
             >
               Fermer
               <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
@@ -196,16 +196,14 @@ export default function Header() {
 
           <div className="max-w-[1200px] w-full mx-auto my-auto py-10 grid md:grid-cols-2 gap-12">
             <div>
-              <p className="text-[11px] tracking-[0.28em] uppercase text-[var(--accent-gold)] mb-6">
-                Découvrir &amp; Réalisations
-              </p>
+              <p className="eyebrow mb-6">Découvrir &amp; Réalisations</p>
               <ul className="space-y-4">
                 {PRIMARY_NAV.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       onClick={closeMenu}
-                      className="font-serif text-3xl md:text-5xl hover:text-[var(--accent-gold)] transition-colors block"
+                      className="font-serif text-3xl md:text-5xl hover:text-[var(--forest-green)] transition-colors block"
                     >
                       {item.label}
                     </Link>
@@ -216,16 +214,14 @@ export default function Header() {
 
             <div className="flex flex-col justify-between">
               <div>
-                <p className="text-[11px] tracking-[0.28em] uppercase text-[var(--accent-gold)] mb-6">
-                  Prestations &amp; Atelier
-                </p>
+                <p className="eyebrow mb-6">Prestations &amp; Atelier</p>
                 <ul className="space-y-3">
                   {SECONDARY_NAV.map((item) => (
                     <li key={item.href}>
                       <Link
                         href={item.href}
                         onClick={closeMenu}
-                        className="font-serif text-2xl md:text-3xl text-white/85 hover:text-[var(--accent-gold)] transition-colors block"
+                        className="font-serif text-2xl md:text-3xl text-[var(--dark-grey)] hover:text-[var(--forest-green)] transition-colors block"
                       >
                         {item.label}
                       </Link>
@@ -234,11 +230,13 @@ export default function Header() {
                 </ul>
               </div>
 
-              <div className="mt-10 pt-8 border-t border-white/15 text-sm text-white/75 space-y-1.5">
-                <p className="text-white font-semibold">{COMPANY.name} — {COMPANY.manager}</p>
+              <div className="mt-10 pt-8 border-t border-[var(--dark-cream)] text-sm text-[var(--light-grey)] space-y-1.5">
+                <p className="text-[var(--dark-grey)] font-semibold">
+                  {COMPANY.name} — {COMPANY.manager}
+                </p>
                 <p>{COMPANY.address.full}</p>
                 <p>
-                  <a href={COMPANY.phoneHref} className="text-[var(--accent-gold)] hover:underline">
+                  <a href={COMPANY.phoneHref} className="text-[var(--forest-green)] font-semibold hover:underline">
                     {COMPANY.phone}
                   </a>{" "}
                   ·{" "}
