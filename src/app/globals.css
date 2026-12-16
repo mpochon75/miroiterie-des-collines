@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --light-cream: #fafaf8;
+  --light-grey: #5a5d58;
+  --dark-grey: #262926;
+  --dark-cream: #e4e2dc;
+  --forest-green: #3f6a46;
+  --forest-green-dark: #2d4e33;
+  --accent-gold: #d9a426;
+  --background: var(--light-cream);
+  --foreground: var(--dark-grey);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream: var(--light-cream);
+  --color-cream-dark: var(--dark-cream);
+  --color-grey: var(--light-grey);
+  --color-grey-dark: var(--dark-grey);
+  --color-forest: var(--forest-green);
+  --color-gold: var(--accent-gold);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-raleway), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-raleway), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: inherit;
+}
+
+.font-serif { font-family: var(--font-cormorant), Georgia, serif; }
+.font-display { font-family: var(--font-cormorant), Georgia, serif; }
+.font-sans { font-family: var(--font-raleway), system-ui, sans-serif; }
+
+/* Bouton CTA principal */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--forest-green);
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 13px 26px;
+  transition: background-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.btn-primary:hover {
+  background-color: var(--forest-green-dark);
+  box-shadow: 0 6px 20px rgba(45, 78, 51, 0.22);
+}
+
+/* Bouton CTA secondaire */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background-color: transparent;
+  color: var(--dark-grey);
+  border: 1px solid var(--dark-grey);
+  padding: 12px 24px;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.btn-secondary:hover {
+  background-color: var(--dark-grey);
+  color: var(--light-cream);
+}
+.btn-secondary.on-dark {
+  background-color: var(--accent-gold);
+  color: var(--dark-grey);
+  border-color: var(--accent-gold);
+}
+.btn-secondary.on-dark:hover {
+  background-color: var(--light-cream);
+  color: var(--dark-grey);
+  border-color: var(--light-cream);
+}
+
+/* Lien editorial avec fleche allongee */
+.en-savoir-plus {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--dark-grey);
+  text-decoration: none;
+  transition: color 0.25s, gap 0.35s;
+}
+.en-savoir-plus::after {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.35s;
+}
+.en-savoir-plus:hover {
+  color: var(--forest-green);
+  gap: 22px;
+}
+.en-savoir-plus:hover::after {
+  width: 48px;
+}
+
+.eyebrow {
+  font-family: var(--font-raleway), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--forest-green);
+}
+
+.hairline {
+  display: inline-block;
+  width: 56px;
+  height: 1px;
+  background: var(--forest-green);
+}
+
+.hero-text-shadow {
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.6), 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+.section-fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 750ms cubic-bezier(0.2, 0.7, 0.3, 1), transform 750ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.section-fade-in.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes slowZoom {
+  0%   { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.hero-zoom > img {
+  animation: slowZoom 14s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom > img, .section-fade-in {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+::selection {
+  background: var(--dark-cream);
+  color: var(--dark-grey);
+}
